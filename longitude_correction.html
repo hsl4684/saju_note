@@ -488,7 +488,7 @@ function showResult(d) {
     '<div class="result-detail">30분 일괄 보정 기준 대비 <strong>' + d.diff_label + '</strong>이 필요합니다.</div>' +
     '<div class="result-times">' +
       '<div class="time-row"><span class="time-label">📌 경도 보정값</span><span class="time-value">' + ((1800 - d.diff_sec)/60).toFixed(1) + '분 빼기 (동경 135도 기준)</span></div>' +
-      '<div class="time-row"><span class="time-label">⏱ 사시(巳時) 정확 범위 (이 병원 기준)</span><span class="time-value">' + ts(9*3600+30*60+adjust) + ' ~ ' + ts(11*3600+29*60+adjust) + '</span></div>' +
+      '<div class="time-row"><span class="time-label">⏱ 사시(巳時) 정확 범위 (이 병원 기준)</span><span class="time-value">' + ts(9*3600+30*60+adjust) + ' ~ ' + ts(11*3600+30*60+adjust-1) + '</span></div>' +
       '<div class="time-row"><span class="time-label">📊 참고</span><span class="time-value" style="font-size:12px;text-align:right;max-width:200px">' + warn + '</span></div>' +
     '</div>';
 
@@ -521,7 +521,7 @@ function updateCalc() {
   // sijuVal = "HH:MM" — start of the 2-hour siju window (30분 보정 기준)
   const [sh, sm] = sijuVal.split(':').map(Number);
   const sijuStartSec = sh * 3600 + sm * 60;   // 시주 시작 (30분 보정 기준)
-  const sijuEndSec   = sijuStartSec + 2 * 3600 - 60; // 시주 끝 (01:29 뒤)
+  const sijuEndSec   = sijuStartSec + 2 * 3600 - 1; // 다음 시주 시작 1초 전까지 포함
 
   // Apply additional location correction
   // diffSec < 0 (서쪽, 더 빼기) → 태양이 늦게 남중 → 같은 시주가 시계상 더 '늦은' 시각에 옴
